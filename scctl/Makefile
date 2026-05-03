@@ -4,30 +4,18 @@ CFLAGS += -Wall -I$(QUADSTOR_ROOT)/includes -I$(QUADSTOR_ROOT)/common -I$(QUADST
 
 LDLIBS += -L../library/common/ -L../library/client -L../library/server -ltlclnt
 
-ifeq ($(UNAME), FreeBSD)
-LIBCAM = -lcam
-CAM = cam
-endif
-
-all: scctl dbrecover $(CAM) vctl fcconfig
+all: scctl dbrecover vctl
 
 dbrecover: dbrecover.c
 	$(CC) $(CFLAGS) -D_GNU_SOURCE -I../export/ -I../pgsql/include -I../library/server -o dbrecover dbrecover.c $(LDLIBS) $(LIBGEOM) -ltlmsg -ltlsrv
-
-cam: cam.c
-	$(CC) $(CFLAGS) -o cam cam.c $(LDLIBS) -lcam
 
 install:
 	@set -e;
 	mkdir -p $(QUADSTOR_INSTALL_ROOT)/bin
 	cp -f scctl $(QUADSTOR_INSTALL_ROOT)/bin
 	cp -f dbrecover $(QUADSTOR_INSTALL_ROOT)/bin
-	if [ -f cam ]; then \
-		cp -f cam $(QUADSTOR_INSTALL_ROOT)/bin; \
-	fi
-	cp -f fcconfig $(QUADSTOR_INSTALL_ROOT)/bin
 
 clean:
-	rm -f *.o scctl vctl cam dbrecover fcconfig
+	rm -f *.o scctl vctl dbrecover
 
 clobber: clean

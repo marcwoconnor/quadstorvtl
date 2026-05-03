@@ -14,19 +14,11 @@ CFLAGS += -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE
 
 LDFLAGS += -Wl,-rpath=/quadstorvtl/lib:$(QUADSTOR_ROOT)/library/common -L../common -L/quadstorvtl/lib -ltlmsg
 
-ifeq ($(UNAME), Linux)
 LDFLAGS += -lpthread
-else
-LDFLAGS += -pthread
-endif
-
-ifeq ($(UNAME), FreeBSD)
-LDFLAGS += -lcam -lgeom
-endif
 
 SRCS = serverapis.c
 
-OBJS = serverapis.o ietadm.o vdevice.o sqlint.o diskinfo.o md5c.o physlib.o pgsql.o fcconfig.o
+OBJS = serverapis.o ietadm.o vdevice.o sqlint.o diskinfo.o md5c.o physlib.o pgsql.o
 
 all: libtlsrv.so
 
